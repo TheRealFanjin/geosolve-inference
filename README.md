@@ -1,0 +1,1 @@
+Inference setup for Geosolve. Runs on Runpod server
