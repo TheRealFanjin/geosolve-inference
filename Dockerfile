@@ -1,16 +1,23 @@
 FROM ubuntu:25.04
 
-RUN apt update && apt upgrade && apt install git-lfs
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt update && apt upgrade -y && apt install -y git-lfs python3 python3-pip python3-venv wget
 
 WORKDIR /geosolve-inference
 
+RUN python3 -m venv .venv
+
 RUN mkdir models
 
-RUN pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu &&\
-    pip3 install runpod
+RUN .venv/bin/pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu &&\
+    .venv/bin/pip3 install runpod
 
-RUN curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz &&\
-    tar -xf google-cloud-cli-linux-x86_64.tar.gz &&
+RUN wget https://github.com/TheRealFanjin/geosolve-inference/raw/refs/heads/main/models/model_batch_20000.pt -O models/model.pt
 
-COPY . .
+COPY src/ src/
+
+COPY models/ models/
+
+CMD ["python3", "rp_handler.py"]
 

@@ -1,4 +1,4 @@
-from model import RN50Model
+from src.model import RN50Model
 from torchvision.models import resnet50, ResNet50_Weights
 import torch
 from torchvision import transforms

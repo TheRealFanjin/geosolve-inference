@@ -1,6 +1,5 @@
 import runpod
 import time
-from src.run_inference import run
 
 
 def handler(event):
@@ -23,7 +22,7 @@ def handler(event):
     print(f"Sleeping for {seconds} seconds...")
 
     # You can replace this sleep call with your own Python code
-    guess = run()
+
 
     return prompt
 
